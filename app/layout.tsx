@@ -14,13 +14,13 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Minute Markets - Predict. Win. Repeat.',
-  description: '5-minute price predictions. Simple. Fast. Fun.',
+  title: 'TapTapTrade - Tap. Predict. Win!',
+  description: 'The fastest way to trade. Tap to predict, win big!',
   manifest: '/manifest.json',
   appleWebApp: {
     capable: true,
     statusBarStyle: 'black-translucent',
-    title: 'Minute Markets',
+    title: 'TapTapTrade',
   },
   icons: {
     apple: '/icon-192.png',

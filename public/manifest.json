@@ -1,7 +1,7 @@
 {
-  "name": "Minute Markets",
-  "short_name": "MinMarkets",
-  "description": "5-minute price prediction game",
+  "name": "TapTapTrade",
+  "short_name": "TapTapTrade",
+  "description": "Tap. Predict. Win!",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0a0a0f",

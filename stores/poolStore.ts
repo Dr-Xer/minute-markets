@@ -38,6 +38,10 @@ interface PoolState {
     payout: number;
   } | null;
 
+  // Bet management
+  removeBet: (betId: string) => void;
+  rollOverBet: (betId: string, currentPrice: number) => Bet | null;
+
   // Getters
   getRound: (asset: Asset) => Round;
   getUserBetForRound: (roundId: string) => Bet | null;
@@ -240,6 +244,29 @@ export const usePoolStore = create<PoolState>()((set, get) => ({
     }));
 
     return { result, userBet: settledBet, payout };
+  },
+
+  removeBet: (betId: string) => {
+    set((state) => ({
+      activeBets: state.activeBets.filter(b => b.id !== betId),
+    }));
+  },
+
+  rollOverBet: (betId: string, currentPrice: number) => {
+    const state = get();
+    const oldBet = state.activeBets.find(b => b.id === betId);
+    if (!oldBet) return null;
+
+    // Remove old bet
+    set((state) => ({
+      activeBets: state.activeBets.filter(b => b.id !== betId),
+    }));
+
+    // Initialize a new round for this asset
+    get().initializeRound(oldBet.asset, currentPrice);
+
+    // Place the same bet again
+    return get().placeBet(oldBet.asset, oldBet.direction, oldBet.amount, currentPrice);
   },
 
   getRound: (asset: Asset) => {

@@ -1,12 +1,12 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { TrendingUp } from 'lucide-react';
+import { WoodpeckerMascot } from './WoodpeckerMascot';
 
 export function LoadingScreen() {
   return (
     <div className="fixed inset-0 bg-[#0a0a0f] flex flex-col items-center justify-center gap-4">
-      {/* Animated logo */}
+      {/* Animated mascot */}
       <motion.div
         animate={{
           scale: [1, 1.1, 1],
@@ -16,9 +16,8 @@ export function LoadingScreen() {
           duration: 1.5,
           ease: 'easeInOut',
         }}
-        className="w-16 h-16 rounded-2xl gradient-accent flex items-center justify-center"
       >
-        <TrendingUp className="w-8 h-8 text-white" />
+        <WoodpeckerMascot size="lg" animate />
       </motion.div>
 
       {/* Brand text */}
@@ -28,7 +27,11 @@ export function LoadingScreen() {
         transition={{ delay: 0.2 }}
         className="text-center"
       >
-        <h1 className="text-2xl font-bold">Minute Markets</h1>
+        <h1 className="text-2xl font-bold">
+          <span className="text-emerald-400">Tap</span>
+          <span className="text-amber-400">Tap</span>
+          <span className="text-violet-400">Trade</span>
+        </h1>
         <p className="text-sm text-muted">Loading...</p>
       </motion.div>
 

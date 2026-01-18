@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion';
 import { Asset } from '@/types';
 import { MARKETS } from '@/lib/constants';
+import { usePoolStore } from '@/stores/poolStore';
 import { cn } from '@/lib/utils';
 
 interface MarketSelectorProps {
@@ -13,11 +14,17 @@ interface MarketSelectorProps {
 const assets: Asset[] = ['BTC', 'ETH', 'SOL'];
 
 export function MarketSelector({ selectedAsset, onSelect }: MarketSelectorProps) {
+  const activeBets = usePoolStore((s) => s.activeBets);
+
+  // Check which assets have active bets
+  const assetsWithBets = new Set(activeBets.map((b) => b.asset));
+
   return (
     <div className="flex justify-center gap-2 px-4">
       {assets.map((asset) => {
         const market = MARKETS[asset];
         const isSelected = asset === selectedAsset;
+        const hasBet = assetsWithBets.has(asset);
 
         return (
           <motion.button
@@ -43,6 +50,14 @@ export function MarketSelector({ selectedAsset, onSelect }: MarketSelectorProps)
               <span style={{ color: market.color }}>{market.icon}</span>
               <span>{asset}</span>
             </span>
+            {/* Active bet indicator */}
+            {hasBet && (
+              <motion.div
+                initial={{ scale: 0 }}
+                animate={{ scale: 1 }}
+                className="absolute -top-1 -right-1 w-3 h-3 bg-amber-400 rounded-full border-2 border-[#0a0a0f]"
+              />
+            )}
           </motion.button>
         );
       })}

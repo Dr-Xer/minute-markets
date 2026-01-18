@@ -1,9 +1,10 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Wallet, TrendingUp } from 'lucide-react';
+import { Wallet } from 'lucide-react';
 import { useUserStore } from '@/stores/userStore';
 import { useEngagement } from '@/hooks/useEngagement';
+import { WoodpeckerMascot } from '@/components/ui/WoodpeckerMascot';
 import { formatUSD, cn, getHeatGlowClass } from '@/lib/utils';
 
 export function Header() {
@@ -14,10 +15,12 @@ export function Header() {
     <header className="flex items-center justify-between px-4 py-3 glass">
       {/* Logo / Brand */}
       <div className="flex items-center gap-2">
-        <div className="w-8 h-8 rounded-lg gradient-accent flex items-center justify-center">
-          <TrendingUp className="w-5 h-5 text-white" />
-        </div>
-        <span className="font-bold text-lg hidden sm:block">Minute Markets</span>
+        <WoodpeckerMascot size="md" animate />
+        <span className="font-bold text-lg">
+          <span className="text-emerald-400">Tap</span>
+          <span className="text-amber-400">Tap</span>
+          <span className="text-violet-400">Trade</span>
+        </span>
       </div>
 
       {/* Stats */}
